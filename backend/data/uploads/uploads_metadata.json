@@ -936,5 +936,125 @@
       "suspicious_flag"
     ],
     "uploaded_at": "2025-11-22T01:28:51.671905"
+  },
+  "d9d6bf24-42ad-4177-8ba6-eb13025aab58": {
+    "file_path": "data/uploads/d9d6bf24-42ad-4177-8ba6-eb13025aab58.csv",
+    "filename": "track 1 digital economy kz.csv",
+    "rows": 30000,
+    "columns": [
+      "transaction_id",
+      "date",
+      "region",
+      "city",
+      "merchant_id",
+      "merchant_category",
+      "channel",
+      "payment_method",
+      "customer_segment",
+      "acquisition_source",
+      "device_type",
+      "amount_kzt",
+      "is_refunded",
+      "is_canceled",
+      "delivery_time_hours",
+      "suspicious_flag"
+    ],
+    "uploaded_at": "2025-11-22T08:58:25.549337"
+  },
+  "a989581d-1325-4dea-a0b2-f63fd2ce3350": {
+    "file_path": "data/uploads/a989581d-1325-4dea-a0b2-f63fd2ce3350.csv",
+    "filename": "track 1 digital economy kz.csv",
+    "rows": 30000,
+    "columns": [
+      "transaction_id",
+      "date",
+      "region",
+      "city",
+      "merchant_id",
+      "merchant_category",
+      "channel",
+      "payment_method",
+      "customer_segment",
+      "acquisition_source",
+      "device_type",
+      "amount_kzt",
+      "is_refunded",
+      "is_canceled",
+      "delivery_time_hours",
+      "suspicious_flag"
+    ],
+    "uploaded_at": "2025-11-22T09:00:00.167693"
+  },
+  "acaf9dac-34cb-4b26-adb8-0b268b858ed5": {
+    "file_path": "data/uploads/acaf9dac-34cb-4b26-adb8-0b268b858ed5.csv",
+    "filename": "track 1 digital economy kz.csv",
+    "rows": 30000,
+    "columns": [
+      "transaction_id",
+      "date",
+      "region",
+      "city",
+      "merchant_id",
+      "merchant_category",
+      "channel",
+      "payment_method",
+      "customer_segment",
+      "acquisition_source",
+      "device_type",
+      "amount_kzt",
+      "is_refunded",
+      "is_canceled",
+      "delivery_time_hours",
+      "suspicious_flag"
+    ],
+    "uploaded_at": "2025-11-22T09:11:57.210831"
+  },
+  "afaf3822-7e07-4b47-8475-e1898c74b532": {
+    "file_path": "data/uploads/afaf3822-7e07-4b47-8475-e1898c74b532.csv",
+    "filename": "track 1 digital economy kz.csv",
+    "rows": 30000,
+    "columns": [
+      "transaction_id",
+      "date",
+      "region",
+      "city",
+      "merchant_id",
+      "merchant_category",
+      "channel",
+      "payment_method",
+      "customer_segment",
+      "acquisition_source",
+      "device_type",
+      "amount_kzt",
+      "is_refunded",
+      "is_canceled",
+      "delivery_time_hours",
+      "suspicious_flag"
+    ],
+    "uploaded_at": "2025-11-22T10:06:12.908201"
+  },
+  "b2e7ce17-8362-463b-852f-8d943fb1f591": {
+    "file_path": "data/uploads/b2e7ce17-8362-463b-852f-8d943fb1f591.csv",
+    "filename": "track 1 digital economy kz.csv",
+    "rows": 30000,
+    "columns": [
+      "transaction_id",
+      "date",
+      "region",
+      "city",
+      "merchant_id",
+      "merchant_category",
+      "channel",
+      "payment_method",
+      "customer_segment",
+      "acquisition_source",
+      "device_type",
+      "amount_kzt",
+      "is_refunded",
+      "is_canceled",
+      "delivery_time_hours",
+      "suspicious_flag"
+    ],
+    "uploaded_at": "2025-11-22T10:44:14.028733"
   }
 }

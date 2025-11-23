@@ -1,140 +1,209 @@
 # KBTU Transaction Analytics
 
-Полноценное веб-приложение для анализа транзакционных данных по Казахстану с AI-рекомендациями.
+A full-stack web application for analyzing transaction data from Kazakhstan with AI-powered recommendations.
 
-## Функционал
+## Features
 
-### Фронтенд (React + TypeScript + Material UI)
-- 📊 **Интерактивный дашборд** с визуализациями:
-  - Динамика выручки по времени (линейные и столбчатые графики)
-  - Ретеншн клиентов по сегментам (cohort analysis)
-  - Сравнение каналов привлечения (Kaspi QR, marketplace, соцсети)
-  - Метрики ROI по источникам
-  - Прогнозы выручки с доверительными интервалами
-- 🤖 **AI чат-бот** для вопросов о данных и рекомендациях
-- 📁 **Загрузка CSV** файлов с транзакционными данными
-- 🎨 Современный адаптивный UI с Material UI
-- 📈 Интерактивные графики на Recharts
+### Frontend (React + TypeScript + Material UI)
+- 📊 **Interactive Dashboard** with visualizations:
+  - Revenue trends over time (line and bar charts)
+  - Customer retention by segments (cohort analysis)
+  - Channel comparison (Kaspi QR, marketplace, social media)
+  - ROI metrics by source
+  - Revenue forecasts with confidence intervals
+- 🤖 **AI Chat Bot** for data questions and recommendations
+- 📁 **CSV File Upload** for transactional data
+- 🎨 Modern responsive UI with Material UI
+- 📈 Interactive charts with Recharts
 
-## Технологии
+### Backend (FastAPI + RAG)
+- **RAG Pipeline**: LangChain + ChromaDB for context-aware AI responses
+- **Financial Analytics**: Revenue trends, channel comparison, retention analysis
+- **Predictive Models**: Transaction volume forecasting, cancellation prediction, suspicious transaction detection
+- **AI-Powered Insights**: GPT-4/DeepSeek based analysis with strict dataset grounding
+- **Production-Ready**: Modular architecture, error handling, comprehensive API
 
+## Tech Stack
+
+### Frontend
 - **React 18** + **TypeScript**
-- **Vite** - сборщик
-- **Material UI (MUI)** - UI компоненты
-- **Recharts** - интерактивные графики
-- **Axios** - HTTP клиент
-- **React Dropzone** - загрузка файлов
+- **Vite** - build tool
+- **Material UI (MUI)** - UI components
+- **Recharts** - interactive charts
+- **Axios** - HTTP client
+- **React Dropzone** - file upload
 
-## Установка и запуск
+### Backend
+- **FastAPI** - Python web framework
+- **LangChain** - LLM orchestration
+- **ChromaDB** - vector database
+- **OpenAI/DeepSeek** - LLM and embeddings
+- **Pandas** - data processing
+- **Scikit-learn** - predictive models
 
-### Требования
-- Node.js 18+ 
-- npm или yarn
-- Бэкенд API должен быть запущен на `http://localhost:8000`
+## Installation & Setup
 
-### Установка зависимостей
+### Prerequisites
+- Node.js 18+
+- Python 3.9+
+- npm or yarn
+- pip
+
+### Frontend Setup
+
+1. Install dependencies:
 ```bash
 npm install
 ```
 
-### Запуск в режиме разработки
-```bash
-npm run dev
-```
-
-Приложение будет доступно по адресу `http://localhost:3000`
-
-### Сборка для продакшена
-```bash
-npm run build
-```
-
-### Предпросмотр продакшен сборки
-```bash
-npm run preview
-```
-
-## Конфигурация API
-
-Создайте файл `.env` в корне проекта:
-
+2. Create `.env` file in the root directory:
 ```env
 VITE_API_URL=http://localhost:8000
 ```
 
-Если переменная не указана, по умолчанию используется `http://localhost:8000`
+3. Run development server:
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:3000`
+
+4. Build for production:
+```bash
+npm run build
+```
+
+### Backend Setup
+
+1. Navigate to backend directory:
+```bash
+cd backend
+```
+
+2. Install dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+3. Create `.env` file from example:
+```bash
+cp env.example .env
+```
+
+4. Configure `.env` with your API keys:
+
+**For DeepSeek:**
+```env
+API_KEY=sk-your-deepseek-key
+API_BASE_URL=https://api.deepseek.com
+LLM_MODEL=deepseek-chat
+EMBEDDING_MODEL=text-embedding-3-small
+```
+
+**For OpenAI:**
+```env
+API_KEY=sk-your-openai-key
+# Leave API_BASE_URL empty for OpenAI
+LLM_MODEL=gpt-4-turbo-preview
+EMBEDDING_MODEL=text-embedding-3-small
+```
+
+5. Ensure your CSV file is in `backend/data/` folder (or update `DATA_FILE` in `.env`)
+
+6. Run the server:
+```bash
+uvicorn main:app --reload
+```
+
+The API will be available at `http://localhost:8000`
+- API Documentation: http://localhost:8000/docs
+- Alternative docs: http://localhost:8000/redoc
 
 ## API Endpoints
 
-Приложение ожидает следующие endpoints на бэкенде:
+### Question Answering
+- `POST /ask` - Ask questions about financial data using RAG
 
-- `POST /api/upload` - загрузка CSV файла
-- `GET /api/analytics` - получение аналитики
-- `GET /api/forecasts` - получение прогнозов
-- `GET /api/anomalies` - получение аномалий
-- `GET /api/recommendations` - получение рекомендаций
-- `POST /api/chat` - отправка сообщения в AI чат-бот
+### Analytics
+- `POST /analytics/revenue` - Revenue trends and city/channel performance
+- `POST /analytics/channels` - Channel performance comparison
+- `POST /analytics/retention` - Customer retention analysis
 
-## Структура проекта
+### Predictions
+- `POST /predict/transactions` - Forecast transaction volume and revenue
+- `POST /predict/cancellation` - Predict cancellation probability
+- `POST /predict/suspicious` - Detect suspicious/anomalous transactions
+
+### Frontend API
+- `POST /api/upload` - Upload CSV file
+- `GET /api/analytics` - Get analytics
+- `GET /api/forecasts` - Get forecasts
+- `GET /api/anomalies` - Get anomalies
+- `GET /api/recommendations` - Get recommendations
+- `POST /api/chat` - Send message to AI chat bot
+
+## Project Structure
 
 ```
-src/
-├── components/          # React компоненты
-│   ├── charts/         # Компоненты графиков
-│   ├── AIChatBot.tsx   # AI чат-бот
-│   ├── Dashboard.tsx   # Главный дашборд
-│   ├── FileUpload.tsx  # Загрузка файлов
-│   └── ...
-├── services/           # API сервисы
-│   └── api.ts
-├── types/             # TypeScript типы
-│   └── index.ts
-├── utils/             # Утилиты
-│   └── format.ts
-├── App.tsx            # Главный компонент
-├── main.tsx           # Точка входа
-└── theme.ts           # Тема Material UI
+.
+├── src/                    # Frontend React app
+│   ├── components/         # React components
+│   │   ├── charts/        # Chart components
+│   │   ├── AIChatBot.tsx  # AI chat bot
+│   │   ├── Dashboard.tsx  # Main dashboard
+│   │   └── ...
+│   ├── services/          # API services
+│   ├── types/             # TypeScript types
+│   └── utils/             # Utilities
+├── backend/               # Backend FastAPI app
+│   ├── main.py           # FastAPI entry point
+│   ├── config/           # Configuration
+│   ├── data/             # Data files
+│   ├── models/           # Pydantic schemas
+│   ├── rag/              # RAG pipeline
+│   ├── routers/          # API routes
+│   └── services/         # Business logic
+├── package.json          # Frontend dependencies
+└── README.md            # This file
 ```
 
-## Формат данных
+## How It Works
 
-Приложение ожидает следующие структуры данных от API:
+### RAG Pipeline
+1. **Data Loading**: CSV is loaded and preprocessed
+2. **Embedding**: Each transaction row is converted to text and embedded
+3. **Vector Store**: Embeddings stored in ChromaDB (persistent)
+4. **Retrieval**: User queries retrieve top-K similar transactions
+5. **Generation**: LLM generates answers using retrieved context
+6. **Grounding**: System prompt enforces strict dataset adherence
 
-### Analytics Response
-```typescript
-{
-  revenue_trend: RevenueData[],
-  revenue_by_channel: ChannelData[],
-  cohort_analysis: CohortData[],
-  roi_metrics: ROIData[],
-  forecasts: {
-    revenue_forecast: ForecastData[],
-    cancellation_probability: number
-  },
-  anomalies: AnomalyData[],
-  recommendations: Recommendation[],
-  summary: {
-    total_revenue: number,
-    total_transactions: number,
-    active_customers: number,
-    avg_transaction_value: number,
-    cancellation_rate: number
-  }
-}
-```
+### Predictive Models
+- **Transaction Volume**: Time series analysis with trend detection
+- **Cancellation Risk**: Random Forest classifier on transaction features
+- **Suspicious Detection**: Isolation Forest for anomaly detection
 
-Подробные типы определены в `src/types/index.ts`
+## Data Format
 
-## Особенности
+The application expects CSV files with transactional data. The backend processes the data and provides analytics through the API.
 
-- ✅ Полностью типизирован на TypeScript
-- ✅ Адаптивный дизайн для мобильных устройств
-- ✅ Интерактивные графики с переключением типов
-- ✅ AI чат-бот с историей сообщений
-- ✅ Обработка ошибок и состояний загрузки
-- ✅ Современный UI с градиентами и анимациями
-- ✅ Оптимизированная производительность
+## Features
 
-## Лицензия
+- ✅ Fully typed with TypeScript
+- ✅ Responsive design for mobile devices
+- ✅ Interactive charts with type switching
+- ✅ AI chat bot with message history
+- ✅ Error handling and loading states
+- ✅ Modern UI with gradients and animations
+- ✅ Optimized performance
+- ✅ Production-ready backend architecture
+
+## Notes
+
+- First backend run will create the vectorstore (may take a few minutes for large datasets)
+- Vectorstore is persistent - subsequent runs are faster
+- Set `TEMPERATURE=0.0` for deterministic responses
+- Adjust `RAG_TOP_K` to control context size
+
+## License
 
 MIT

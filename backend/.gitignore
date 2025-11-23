@@ -41,8 +41,10 @@ vectorstore/
 *.sqlite3
 *.db
 
-# Data (optional - uncomment if you don't want to track data files)
-# data/*.csv
+# Data files - CSV files
+*.csv
+data/*.csv
+data/uploads/*.csv
 
 # OS
 .DS_Store

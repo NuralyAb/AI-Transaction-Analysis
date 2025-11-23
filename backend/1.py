@@ -1,7 +1,8 @@
 import os
 from openai import OpenAI
 
-os.environ["OPENAI_API_KEY"] = "sk-b78cada5a61c42188e095daf0ce76c5f"
+# Set your API key in environment variable or .env file
+# os.environ["OPENAI_API_KEY"] = "your-api-key-here"
 client = OpenAI()
 
 resp = client.embeddings.create(
